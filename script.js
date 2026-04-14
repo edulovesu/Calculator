@@ -11,7 +11,14 @@ function divide(a,b){
     return a/b;
 }
 
-console.log(add(5,3));
-console.log(subtract(5,3));
-console.log(multiply(5,3));
-console.log(divide(5,3));
+function operate(operator, a, b){
+    if(operator === "+"){
+        return add(a,b);
+    } else if(operator === "-"){
+        return subtract(a,b);
+    } else if(operator === "*"){
+        return multiply(a,b);
+    } else if(operator === "/"){
+        return divide(a,b);
+    }
+}
