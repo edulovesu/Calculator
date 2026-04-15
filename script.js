@@ -45,7 +45,21 @@ function updatea(a) {
 }
 
 function updateb(b){
-    
+    const secondnumber = document.querySelectorAll('.number')
+    secondnumber.forEach(number => number.addEventListener('click', function(){
+        switch(b){
+             case 1 : a = 1
+            case 2 : a = 2
+            case 3 : a = 3
+            case 4 : a = 4
+            case 5 : a = 5
+            case 6 : a = 6
+            case 7 : a = 7
+            case 8 : a = 8
+            case 9 : a = 9
+            case 0 : a = 0
+        }
+    }))
 }
 
 const buttons = document.querySelectorAll(".button");
