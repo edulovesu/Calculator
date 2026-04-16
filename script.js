@@ -10,9 +10,12 @@ function multiply(a,b){
 function divide(a,b){
     return a/b;
 }
-let a = 0
-let b = 0
-let operator = ['+','-','*','/']
+
+let firstNum = '';
+let secondNum = '';
+let operator = '';
+let onSecondNum = false;
+
 function operate(operator, a, b){
    a = Number(a)
    b = Number(b)
@@ -25,49 +28,77 @@ function operate(operator, a, b){
     default: return null
    }
 }
+const display = document.querySelector("#display");
+const numbers = document.querySelectorAll(".number");
+numbers.forEach(number => number.addEventListener('click',function(){
+    const clickedNumber = number.textContent;
+    if (!onSecondNum) {
+        firstNum += clickedNumber;
+        display.value = firstNum;
+    }
+    else{
+        secondNum += clickedNumber;
+        display.value = secondNum;
+    }
+}))
 
-function updatea(a) {
-    const numbers = document.querySelectorAll('.number')
-    numbers.forEach(number => number.addEventListener('click', function(){
-        switch(a){
-            case 1 : a = 1
-            case 2 : a = 2
-            case 3 : a = 3
-            case 4 : a = 4
-            case 5 : a = 5
-            case 6 : a = 6
-            case 7 : a = 7
-            case 8 : a = 8
-            case 9 : a = 9
-            case 0 : a = 0
-        }
-    }))
-}
+const operators = document.querySelectorAll(".operator");
+operators.forEach(btn => btn.addEventListener('click', function(){
+    if (firstNum !== '') {
+        operator = btn.textContent;
+        onSecondNum = true;
+    }
+}))
 
-function updateb(b){
-    const secondnumber = document.querySelectorAll('.number')
-    secondnumber.forEach(number => number.addEventListener('click', function(){
-        switch(b){
-             case 1 : a = 1
-            case 2 : a = 2
-            case 3 : a = 3
-            case 4 : a = 4
-            case 5 : a = 5
-            case 6 : a = 6
-            case 7 : a = 7
-            case 8 : a = 8
-            case 9 : a = 9
-            case 0 : a = 0
-        }
-    }))
-}
+const equalsButton = document.querySelector("#equals");
+equalsButton.addEventListener('click', function(){
+    if (firstNum && operator && secondNum) {
+        const result = operate(operator, firstNum, secondNum);
+        display.value = result;
+        firstNum = result.toString();
+        secondNum = '';
+        operator = '';
+        onSecondNum = false;
+    }
+});
 
-const buttons = document.querySelectorAll(".button");
-buttons.forEach(button => button.addEventListener("click", function(){
-    const value = button.textContent;
-    display.value = value;
-    display.textContent += value;
-}));
+const clearButton = document.querySelector("#clear");
+clearButton.addEventListener('click', function(){
+    firstNum = '';
+    secondNum = '';
+    display.value = '0';
+});
 
 
-const display = document.querySelector(".display"); 
+// const display = document.querySelector("#display"); 
+// const numbers = document.querySelectorAll(".number");
+// numbers.forEach(button => button.addEventListener('click', function(){
+//     const clickedNumber = button.textContent;
+//     if (!onSecondNum) {
+//         firstNum += clickedNumber;
+//         display.textContent = firstNum;
+//     } else {
+//         secondNum += clickedNumber;
+//         display.textContent = secondNum;
+//     }
+// }))
+
+// const operators = document.querySelectorAll(".operator");
+// operators.forEach(button => button.addEventListener('click', function(){
+//     if (firstNum !== '') {
+//         operator = button.textContent;
+//         onSecondNum = true;
+//     }
+// }))
+
+// const equalsButton = document.querySelector("#equals");
+// equalsButton.addEventListener('click', function(){
+//     if(firstNum && operator && secondNum){
+//         const result = operate(operator, firstNum, secondNum);
+//         display.textContent = result;
+//         firstNum = result.toString();
+//         secondNum = '';
+//         operator = '';
+//         onSecondNum = false;
+//     }
+// })
