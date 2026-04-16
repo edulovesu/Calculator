@@ -70,35 +70,3 @@ clearButton.addEventListener('click', function(){
 });
 
 
-// const display = document.querySelector("#display"); 
-// const numbers = document.querySelectorAll(".number");
-// numbers.forEach(button => button.addEventListener('click', function(){
-//     const clickedNumber = button.textContent;
-//     if (!onSecondNum) {
-//         firstNum += clickedNumber;
-//         display.textContent = firstNum;
-//     } else {
-//         secondNum += clickedNumber;
-//         display.textContent = secondNum;
-//     }
-// }))
-
-// const operators = document.querySelectorAll(".operator");
-// operators.forEach(button => button.addEventListener('click', function(){
-//     if (firstNum !== '') {
-//         operator = button.textContent;
-//         onSecondNum = true;
-//     }
-// }))
-
-// const equalsButton = document.querySelector("#equals");
-// equalsButton.addEventListener('click', function(){
-//     if(firstNum && operator && secondNum){
-//         const result = operate(operator, firstNum, secondNum);
-//         display.textContent = result;
-//         firstNum = result.toString();
-//         secondNum = '';
-//         operator = '';
-//         onSecondNum = false;
-//     }
-// })
